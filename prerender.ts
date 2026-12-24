@@ -5,7 +5,7 @@ import { dirname } from 'path';
 import React from 'react';
 import ReactDOMServer from 'react-dom/server';
 import App from './App';
-import { translations } from './translations';
+import { getPageSeo } from './seo';
 import { Language } from './types';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -23,6 +23,10 @@ if (!fs.existsSync(templatePath)) {
 
 const template = fs.readFileSync(templatePath, 'utf-8');
 
+function escapeHtml(value: string) {
+  return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 // Ensure directory exists
 function ensureDir(dirPath: string) {
   if (!fs.existsSync(dirPath)) {
@@ -34,30 +38,7 @@ console.log("Starting static pre-rendering (SSG)...");
 
 for (const lang of LANGUAGES) {
   for (const page of PAGES) {
-    const t = translations[lang] || translations['de'];
-    
-    // Determine the correct page title and descriptions for meta tags
-    let docTitle = t.seo.title;
-    if (page === 'full-menu') docTitle = `${t.nav.menu} | Nanmei Eintopf Frankfurt`;
-    if (page === 'media') docTitle = t.mediaPress?.seoTitle || `Presse & Reviews | Nanmei Eintopf Frankfurt`;
-    if (page === 'impressum') docTitle = `Impressum | Nanmei Eintopf`;
-    if (page === 'datenschutz') docTitle = `Datenschutz | Nanmei Eintopf`;
-    if (page === 'about-story') docTitle = `Unsere Story | Nanmei Eintopf Frankfurt`;
-
-    const docDesc = page === 'media' ? (t.mediaPress?.seoDescription || t.seo.description) : t.seo.description;
-    const docKeywords = t.seo.keywords;
-
-    // Calculate Canonical URL
-    const baseUrl = "https://nanmei-eintopf.de";
-    let canonicalUrl = baseUrl;
-    if (lang === 'en') canonicalUrl += '/en';
-    if (lang === 'cn') canonicalUrl += '/cn';
-    
-    if (page !== 'home') {
-      canonicalUrl += `/${page}`;
-    } else {
-      canonicalUrl += '/';
-    }
+    const seo = getPageSeo(lang, page);
 
     // Render the React app to a static string
     let appHtml = "";
@@ -70,50 +51,36 @@ for (const lang of LANGUAGES) {
       // Fallback to empty string if it fails, so we still produce the file
     }
 
-    // Replace the template parts
-    let html = template;
-    
-    // Replace <div id="root"></div>
-    html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
-    
-    // Replace title
-    html = html.replace(/<title>[^<]*<\/title>/, `<title>${docTitle}</title>`);
-    
-    // Replace or insert meta tags
-    // 1. Lang attribute
-    const htmlLang = lang === 'cn' ? 'zh-CN' : lang;
-    html = html.replace(/(<html\b[^>]*\blang=")[^"]*(")/, `$1${htmlLang}$2`);
-
-    // 2. Meta description
-    if (html.includes('name="description"')) {
-      html = html.replace(/<meta name="description" content="[^"]*"/, `<meta name="description" content="${docDesc}"`);
-    } else {
-      html = html.replace('</head>', `<meta name="description" content="${docDesc}">\n</head>`);
+    let html = template.replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
+    if (appHtml) {
+      // The rendered page is already available without JavaScript.
+      html = html.replace(/<!-- Prerender fallback[\s\S]*?<\/noscript>/, '');
     }
 
-    // 3. Meta keywords
-    if (html.includes('name="keywords"')) {
-      html = html.replace(/<meta name="keywords" content="[^"]*"/, `<meta name="keywords" content="${docKeywords}"`);
-    } else {
-      html = html.replace('</head>', `<meta name="keywords" content="${docKeywords}">\n</head>`);
-    }
+    html = html.replace(/<html lang="[^"]*"/, `<html lang="${seo.htmlLang}"`);
+    html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(seo.title)}</title>`);
+    let localeIndex = 0;
+    html = html.replace(/<meta (name|property)="([^"]+)" content="[^"]*"/g, (tag, attr, key) => {
+      const values: Record<string, string> = {
+        title: seo.title,
+        description: seo.description,
+        keywords: seo.keywords,
+        'og:title': seo.title,
+        'og:description': seo.description,
+        'og:url': seo.canonical,
+        'og:locale': seo.locale,
+      };
+      const value = key === 'og:locale:alternate' ? seo.otherLocales[localeIndex++] : values[key];
+      return value ? `<meta ${attr}="${key}" content="${escapeHtml(value)}"` : tag;
+    });
 
-    // 4. Canonical link
-    const canonicalTag = `<link rel="canonical" href="${canonicalUrl}" />`;
-    if (html.includes('rel="canonical"')) {
-      html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, canonicalTag);
-    } else {
-      html = html.replace('</head>', `${canonicalTag}\n</head>`);
-    }
-
-    // 5. Alternate hreflang links (extremely good for SEO)
-    const alternateTags = `
-    <link rel="alternate" hreflang="de" href="${baseUrl}${page === 'home' ? '/' : `/${page}`}" />
-    <link rel="alternate" hreflang="en" href="${baseUrl}/en${page === 'home' ? '/' : `/${page}`}" />
-    <link rel="alternate" hreflang="zh" href="${baseUrl}/cn${page === 'home' ? '/' : `/${page}`}" />
-    <link rel="alternate" hreflang="x-default" href="${baseUrl}${page === 'home' ? '/' : `/${page}`}" />
-    `;
-    html = html.replace('</head>', `${alternateTags}\n</head>`);
+    const links = [
+      `<link rel="canonical" href="${seo.canonical}" />`,
+      ...Object.entries(seo.alternates).map(([code, href]) =>
+        `<link rel="alternate" hreflang="${code}" href="${href}" />`
+      ),
+    ];
+    html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, links.join('\n    '));
 
     // Determine output file path
     let outDir = path.resolve(__dirname, 'dist');

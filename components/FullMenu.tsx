@@ -223,9 +223,9 @@ const FullMenu: React.FC<FullMenuProps> = ({ lang }) => {
       <div className="container mx-auto px-4 md:px-6 py-6 max-w-6xl">
         
         <div className="text-center mb-6 relative">
-            <h2 className="text-4xl md:text-6xl font-serif font-black mb-3 text-nm-dark">
+            <h1 className="text-4xl md:text-6xl font-serif font-black mb-3 text-nm-dark">
               {t.title}
-            </h2>
+            </h1>
             <p className="text-gray-500 uppercase tracking-widest text-sm font-bold">{t.subtitle}</p>
             {lang !== 'cn' && t.chineseSubtitle && <p className="text-nm-orange/80 font-serif font-bold mt-1 text-sm">{t.chineseSubtitle}</p>}
         </div>
@@ -326,7 +326,7 @@ const FullMenu: React.FC<FullMenuProps> = ({ lang }) => {
                           `}>
                             <img 
                               src={item.image} 
-                              alt={item.name} 
+                              alt={mainName}
                               className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
                               loading="lazy"
                               onError={handleImageError}

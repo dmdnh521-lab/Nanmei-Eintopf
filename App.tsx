@@ -14,7 +14,7 @@ import AboutStory from './components/AboutStory';
 import { MediaPress } from './components/MediaPress';
 import CookieBanner from './components/CookieBanner';
 import { Language } from './types';
-import { translations } from './translations';
+import { getPageSeo } from './seo';
 
 // Simple pathname parser helper
 const getPageFromPathname = () => {
@@ -104,58 +104,27 @@ function App({ initialPage, initialLang }: AppProps = {}) {
     window.history.pushState({}, '', targetUrl);
   };
 
-  const t = translations[language] || translations['de'];
-
-  // 2. Dynamic SEO (Meta Tags & Title) Update
   useEffect(() => {
-    if (!t || !t.seo) return;
-
-    let docTitle = t.seo.title;
-    if (currentPage === 'full-menu') docTitle = `${t.nav.menu} | Nanmei Eintopf Frankfurt`;
-    if (currentPage === 'media') docTitle = t.mediaPress?.seoTitle || `Presse & Reviews | Nanmei Eintopf Frankfurt`;
-    if (currentPage === 'impressum') docTitle = `Impressum | Nanmei Eintopf`;
-    if (currentPage === 'datenschutz') docTitle = `Datenschutz | Nanmei Eintopf`;
-    if (currentPage === 'about-story') docTitle = `Unsere Story | Nanmei Eintopf Frankfurt`;
-    
-    document.title = docTitle;
-    
-    // Update Meta Description
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-        metaDescription.setAttribute('content', currentPage === 'media' ? (t.mediaPress?.seoDescription || t.seo.description) : t.seo.description);
+    const seo = getPageSeo(language, currentPage);
+    document.title = seo.title;
+    document.documentElement.lang = seo.htmlLang;
+    document.querySelectorAll('meta[name="title"], meta[property="og:title"]').forEach(tag => {
+      tag.setAttribute('content', seo.title);
+    });
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach(tag => {
+      tag.setAttribute('content', seo.description);
+    });
+    document.querySelector('meta[name="keywords"]')?.setAttribute('content', seo.keywords);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', seo.canonical);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', seo.locale);
+    document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((tag, index) => {
+      tag.setAttribute('content', seo.otherLocales[index]);
+    });
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', seo.canonical);
+    for (const [lang, href] of Object.entries(seo.alternates)) {
+      document.querySelector(`link[hreflang="${lang}"]`)?.setAttribute('href', href);
     }
-
-    // Update Meta Keywords
-    const metaKeywords = document.querySelector('meta[name="keywords"]');
-    if (metaKeywords) {
-        metaKeywords.setAttribute('content', t.seo.keywords);
-    }
-
-    // Update HTML Lang Attribute
-    document.documentElement.lang = language === 'cn' ? 'zh-CN' : language;
-
-    // 3. Update Canonical URL Dynamically
-    const baseUrl = "https://nanmei-eintopf.de";
-    let currentUrl = baseUrl;
-    
-    if (language === 'en') currentUrl += '/en';
-    if (language === 'cn') currentUrl += '/cn';
-    
-    if (currentPage !== 'home') {
-      currentUrl += `/${currentPage}`;
-    } else {
-      currentUrl += '/';
-    }
-
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', currentUrl);
-
-  }, [currentPage, language, t]);
+  }, [currentPage, language]);
 
   const handleNavigate = (page: string) => {
     const [targetPage, anchor] = page.split('#');

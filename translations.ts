@@ -5,7 +5,7 @@ export const translations = {
   de: {
     seo: {
       title: "Nanmei Eintopf | Bestes chinesisches Restaurant Frankfurt | 喃妹砂锅",
-      description: "Nanmei Eintopf am Zeil 2. Entdecken Sie authentische Sichuan Salz-Küche, scharfe Eintöpfe und Zigong-Spezialitäten im Herzen von Frankfurt. Jetzt Tisch reservieren!",
+      description: "Nanmei Eintopf ist ein chinesisches Restaurant in Frankfurt am Main, Zeil 2. Entdecken Sie Sichuan-Küche aus Zigong und würzige Eintöpfe aus dem Tontopf.",
       keywords: "Nanmei Eintopf, Frankfurt Restaurant, Chinesisches Restaurant Frankfurt, Sichuan Küche Frankfurt, Salz-Küche, Hotpot Frankfurt, Zeil 2, 喃妹砂锅, Bestes chinesisches Essen Frankfurt, Eintopf Frankfurt, Sichuan Food, Zigong"
     },
     nav: {
@@ -119,6 +119,8 @@ export const translations = {
       accept: "Akzeptieren"
     },
     fullmenu: {
+      seoTitle: "Speisekarte für chinesische Küche | Nanmei Eintopf Frankfurt",
+      seoDescription: "Entdecken Sie die Speisekarte von Nanmei Eintopf in Frankfurt mit Preisen und Schärfegraden für Tontopfgerichte, Spezialitäten aus Zigong und Mittagsmenüs.",
       title: "Speisekarte",
       subtitle: "Authentische Sichuan Küche in Frankfurt",
       chineseSubtitle: "喃妹砂锅菜单",
@@ -283,8 +285,8 @@ export const translations = {
   },
   en: {
     seo: {
-      title: "Nanmei Eintopf | Authentic Sichuan Cuisine Frankfurt | Nanmei Casserole",
-      description: "Visit Nanmei Eintopf at Zeil 2, Frankfurt. The best spot for authentic Salt Gang cuisine, clay pot casseroles and spicy Sichuan flavors. Book your table online!",
+      title: "Nanmei Eintopf | Chinese Restaurant in Frankfurt | Sichuan Cuisine",
+      description: "Visit Nanmei Eintopf, a Chinese restaurant at Zeil 2 in Frankfurt. Try Sichuan clay pot dishes and Zigong specialties with fresh chilies and ginger. Book a table online.",
       keywords: "Nanmei Eintopf, Frankfurt Chinese Restaurant, Sichuan Food Frankfurt, Salt Gang Cuisine, Hotpot Frankfurt, Zeil 2 Restaurant, Chinese Casserole, Authentic Chinese Food"
     },
     nav: {
@@ -398,6 +400,8 @@ export const translations = {
       accept: "Accept"
     },
     fullmenu: {
+      seoTitle: "Chinese Food Menu | Nanmei Eintopf Frankfurt",
+      seoDescription: "Browse the menu at Nanmei Eintopf in Frankfurt. Find prices and spice levels for Sichuan clay pots, Zigong specialties, noodle soups and lunch sets.",
       title: "Menu",
       subtitle: "Authentic Sichuan Cuisine in Frankfurt",
       chineseSubtitle: "法兰克福正宗川味",
@@ -562,9 +566,9 @@ export const translations = {
   },
   cn: {
     seo: {
-      title: "喃妹砂锅 Nanmei Eintopf | 法兰克福正宗川菜 | 自贡盐帮菜 | 砂锅系列",
-      description: "法兰克福最潮的四川自贡盐帮菜——喃妹砂锅 (Nanmei Eintopf)。位于 Zeil 2 号市中心。主打正宗自贡盐帮菜、特色砂锅、跳水鱼、鲜椒兔等。立即在线预定，感受热辣江湖味！",
-      keywords: "喃妹砂锅, Nanmei Eintopf, 法兰克福中餐厅, 德国川菜, 盐帮菜, 自贡菜, 砂锅, Zeil 2美食, 法兰克福川菜馆, 砂锅饭"
+      title: "法兰克福中餐｜喃妹砂锅 Nanmei Eintopf · 正宗川菜",
+      description: "在法兰克福市中心吃中餐，来 Zeil 2 号的喃妹砂锅（Nanmei Eintopf）尝尝自贡盐帮菜。招牌菜有自贡跳水鱼、鲜椒兔和特色砂锅。查看菜单或在线订座。",
+      keywords: "中餐, 法兰克福中餐, 法兰克福中餐厅, 喃妹砂锅, Nanmei Eintopf, 法兰克福川菜馆, 德国川菜, 自贡盐帮菜, 自贡菜, 砂锅, Zeil 2美食, 砂锅饭"
     },
     nav: {
       home: "首页",
@@ -583,7 +587,7 @@ export const translations = {
       discountDate: "(12月18日 - 24日)",
       address: "法兰克福 Zeil 2 号",
       title: "喃妹砂锅",
-      subtitle: "法兰克福正宗川味",
+      subtitle: "法兰克福中餐馆",
       slogan: "真材配好料，经典老味道。",
       subSlogan: "体验来自中国自贡的地道盐帮味。",
       viewMenu: "查看菜单",
@@ -594,8 +598,8 @@ export const translations = {
       title: "等你来",
       titleHighlight: "组局",
       subTitle: "自贡盐帮菜 & 砂锅",
-      description1: "欢迎来到 **喃妹砂锅 (Nanmei Eintopf)**，法兰克福最潮的四川自贡盐帮菜打卡地。位于 **Zeil 2**，我们将源自中国千年盐都自贡的盐帮风味与热烈饮食文化带到了德国中心。",
-      description2: "我们的特色是 **中式砂锅 (Eintopf)**。慢火熬制的汤底，配上上等肉类、海鲜和蔬菜，沸腾鲜香。无论是经典的“砂锅红汤”还是“自贡跳水鱼”，每道菜都采用地道的自贡调料烹制。",
+      description1: "**喃妹砂锅（Nanmei Eintopf）**是一家主打四川自贡盐帮菜的中餐厅，就在法兰克福市中心的 **Zeil 2**。",
+      description2: "我们的招牌是**中式砂锅**。汤底用小火慢熬，端上桌时还咕嘟咕嘟冒着泡。想尝尝自贡菜的鲜辣，推荐用鲜椒和姜丝提味的自贡跳水鱼。",
       description3: "适合各种场合：我们餐厅拥有宽敞的大厅和 3 个专属包厢。无论是生日派对、商务宴请还是朋友小聚，我们都能提供完美的场所。",
       waiting: "期待您的光临！",
       badge: "地道川味",
@@ -644,10 +648,10 @@ export const translations = {
     menu: {
       recommendation: "店长推荐",
       highlights: "必点菜品",
-      description: "从我们著名的砂锅系列到火辣的自贡盐帮菜。",
+      description: "不吃辣可以试试番茄炖牛柳，爱吃辣则推荐自贡鲜椒兔和水煮牛肉。",
       viewFull: "查看完整菜单",
       items: {
-        1: { name: "番茄炖牛柳", desc: "鲜嫩牛柳配上浓育番茄汤底。" },
+        1: { name: "番茄炖牛柳", desc: "鲜嫩牛柳配上浓郁番茄汤底。" },
         2: { name: "自贡跳水鱼", desc: "地道自贡做法，鲜椒姜丝，鲜辣爽口。" },
         3: { name: "自贡鲜椒兔", desc: "鲜嫩兔肉，配上新鲜花椒和辣椒爆炒。" },
         4: { name: "水煮牛肉", desc: "川菜经典。红油鲜香，牛肉滑嫩。" }
@@ -677,8 +681,10 @@ export const translations = {
       accept: "接受"
     },
     fullmenu: {
-      title: "菜单",
-      subtitle: "Authentische Sichuan Küche in Frankfurt",
+      seoTitle: "喃妹砂锅菜单与价格｜法兰克福中餐 · Nanmei Eintopf",
+      seoDescription: "查看法兰克福中餐厅喃妹砂锅的菜单、价格和辣度。清汤砂锅、红汤砂锅、自贡跳水鱼、鲜椒兔和家常小炒都在这里，还有工作日午餐套餐。",
+      title: "喃妹砂锅菜单",
+      subtitle: "法兰克福中餐 · 自贡盐帮菜与特色砂锅",
       chineseSubtitle: "法兰克福正宗川味",
       categories: {
         L: "午餐套餐",

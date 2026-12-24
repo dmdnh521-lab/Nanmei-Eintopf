@@ -42,13 +42,15 @@ const Hero: React.FC<HeroProps> = ({ onMenuClick, lang }) => {
           </span>
         </div>
         
-        <h1 className="text-5xl md:text-8xl lg:text-9xl font-serif font-black text-white mb-2 tracking-tight drop-shadow-2xl">
-          {lang !== 'cn' && <span>Nanmei </span>}
-          <span className="text-nm-orange">{t.title}</span>
+        <h1 className="mb-8">
+          <span className="block text-5xl md:text-8xl lg:text-9xl font-serif font-black text-white mb-2 tracking-tight drop-shadow-2xl">
+            {lang !== 'cn' && <span>Nanmei </span>}
+            <span className="text-nm-orange">{t.title}</span>
+          </span>
+          <span className="block text-2xl md:text-5xl font-sans font-bold text-white/80 tracking-[0.2em] uppercase">
+            {t.subtitle}
+          </span>
         </h1>
-        <h2 className="text-2xl md:text-5xl font-sans font-bold text-white/80 mb-8 tracking-[0.2em] uppercase">
-          {t.subtitle}
-        </h2>
         
         <p className="text-white max-w-2xl text-lg md:text-2xl font-serif font-medium leading-relaxed tracking-wide drop-shadow-md border-l-4 border-nm-orange pl-6 mb-10">
           "{t.slogan}"
@@ -60,7 +62,7 @@ const Hero: React.FC<HeroProps> = ({ onMenuClick, lang }) => {
 
         <div className="flex flex-col sm:flex-row gap-6">
            <a 
-            href="#full-menu"
+            href={lang === 'de' ? '/full-menu' : `/${lang}/full-menu`}
             onClick={(e) => { e.preventDefault(); onMenuClick(); }}
             className="px-8 py-4 bg-nm-orange text-white rounded-lg shadow-[0_4px_14px_0_rgba(255,77,0,0.5)] hover:shadow-[0_6px_20px_rgba(255,77,0,0.4)] hover:bg-orange-600 transition-all duration-300 font-bold uppercase tracking-widest text-sm flex items-center justify-center gap-2"
           >

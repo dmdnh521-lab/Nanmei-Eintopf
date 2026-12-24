@@ -97,7 +97,7 @@ const Menu: React.FC<MenuProps> = ({ onFullMenuClick, lang }) => {
 
         <div className="text-center">
           <a
-            href="#full-menu"
+            href={currentLang === 'de' ? '/full-menu' : `/${currentLang}/full-menu`}
             onClick={(e) => { e.preventDefault(); onFullMenuClick(); }}
             className="inline-flex items-center gap-2 px-10 py-4 bg-nm-orange text-white rounded-lg hover:bg-orange-600 transition-all duration-300 font-bold uppercase tracking-widest text-sm shadow-xl shadow-orange-500/20 transform hover:-translate-y-1"
           >
